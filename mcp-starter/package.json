@@ -1,0 +1,12 @@
+{
+  "name": "mcp-starter",
+  "version": "1.0.0",
+  "description": "A beginner-friendly stdio MCP server with echo and add tools, written by Asdale Dynamics, LLC.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node index.js"
+  },
+  "author": "Dylan Asdale, Asdale Dynamics, LLC",
+  "license": "MIT"
+}

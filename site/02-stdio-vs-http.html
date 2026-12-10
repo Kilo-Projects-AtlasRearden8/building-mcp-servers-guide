@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. stdio vs HTTP — Building MCP Servers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">Building MCP Servers</a>
+    <nav class="site-nav">
+      <a href="01-welcome.html">1. Welcome</a>
+      <a href="02-stdio-vs-http.html">2. stdio vs HTTP</a>
+      <a href="03-tool-schemas.html">3. Tool schemas</a>
+      <a href="04-local-testing.html">4. Local testing</a>
+      <a href="05-starter-server.html">5. Starter server</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+<h1>stdio vs HTTP: Choosing How Your MCP Server Talks</h1>
+
+<p>Every MCP server needs a way to talk to an AI client. In the Model Context Protocol, that conversation happens over one of two transports: <strong>stdio</strong> or <strong>HTTP</strong>. This page explains what each one means, how they differ, and — most importantly — which one you should choose when you are building your first server.</p>
+
+<p>The short answer: start with <strong>stdio</strong>. It is simpler, runs entirely on your own computer, and needs no network setup. You can always learn HTTP later.</p>
+
+<h2>What stdio means</h2>
+<p><strong>stdio</strong> is short for "standard input and standard output." These are two communication channels that nearly every command-line program already has.</p>
+<ul>
+<li><strong>Standard input (stdin)</strong> is where a program receives information. When you type in a terminal, your keystrokes go to the program's stdin.</li>
+<li><strong>Standard output (stdout)</strong> is where a program sends information back. When a program prints text, it usually goes to stdout.</li>
+</ul>
+<p>In MCP over stdio, the AI client starts your server as a separate process on your computer. The client writes MCP messages to your server's stdin, and your server writes MCP messages back to stdout. Each message is a single line of JSON.</p>
+
+<h2>What HTTP means</h2>
+<p><strong>HTTP</strong> is the protocol that powers the web. An MCP server over HTTP runs as a web service that listens on a network port — for example, <code>http://localhost:3456</code>. The client sends HTTP requests to your server's URL, and your server sends back HTTP responses.</p>
+<p>HTTP servers are powerful but more complex: you need to pick and open a port, handle firewall rules, manage network errors, and keep the server process running all the time.</p>
+
+<h2>Side-by-side comparison</h2>
+<table>
+<tr><th></th><th>stdio</th><th>HTTP</th></tr>
+<tr><td>Where it runs</td><td>Your computer</td><td>Your computer or a remote server</td></tr>
+<tr><td>Network needed</td><td>No</td><td>Yes</td></tr>
+<tr><td>Setup</td><td>Start a command</td><td>Start a service, open a port</td></tr>
+<tr><td>Best for</td><td>Personal tools, learning, local-first</td><td>Sharing, remote access, web apps</td></tr>
+<tr><td>Used in this guide</td><td>Yes</td><td>No</td></tr>
+</table>
+
+<p>If you are building a tool for your own use on your own computer, start with stdio. Everything runs on your own machine — no network, no firewall, no port to open.</p>
+
+<div class="notice">
+<strong>Why stdio first?</strong> Nothing to configure except your server code, it works entirely offline, errors are easier to see, and you keep full control of your machine.
+</div>
+
+<h2>A complete stdio session</h2>
+<pre><code>CLIENT -&gt; {"jsonrpc":"2.0","id":1,"method":"initialize","params":{...}}
+SERVER -&gt; {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-12","serverInfo":{"name":"mcp-starter"}}}
+CLIENT -&gt; {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+SERVER -&gt; {"jsonrpc":"2.0","id":2,"result":{"tools":[...]}}
+CLIENT -&gt; {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"echo","arguments":{"text":"hi"}}}
+SERVER -&gt; {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"hi"}]}}
+</code></pre>
+
+<p>Every message is one line of JSON. The <code>id</code> matches between request and response. The server writes each response to stdout followed by a newline.</p>
+
+<h2>Common stdio mistakes</h2>
+<ul>
+<li><strong>Printing debug text to stdout.</strong> stdout is reserved for MCP messages. Use <code>process.stderr</code> for debug output.</li>
+<li><strong>Missing newlines.</strong> Every MCP message must end with <code>\n</code>.</li>
+<li><strong>Wrong command in client configuration.</strong> Use an absolute path to your script.</li>
+</ul>
+
+<div class="local-links">
+<h3>Local links</h3>
+<ul>
+<li><a href="01-welcome.html">01-welcome.md</a> — what MCP is and who this guide is for</li>
+<li><a href="03-tool-schemas.html">03-tool-schemas.md</a> — describing your tools so AI clients understand them</li>
+<li><a href="04-local-testing.html">04-local-testing.md</a> — running and debugging your server locally</li>
+<li><a href="05-starter-server.html">05-starter-server.md</a> — a complete working stdio MCP server</li>
+</ul>
+</div>
+
+<div class="credit">
+Written by Dylan Asdale for <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Plain-language AI education for beginners.
+</div>
+</article>
+</main>
+</body>
+</html>

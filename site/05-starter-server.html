@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Starter server — Building MCP Servers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">Building MCP Servers</a>
+    <nav class="site-nav">
+      <a href="01-welcome.html">1. Welcome</a>
+      <a href="02-stdio-vs-http.html">2. stdio vs HTTP</a>
+      <a href="03-tool-schemas.html">3. Tool schemas</a>
+      <a href="04-local-testing.html">4. Local testing</a>
+      <a href="05-starter-server.html">5. Starter server</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+<h1>The Starter Server: A Complete, Working MCP Server</h1>
+
+<p>This page walks you through a complete, working MCP server line by line. The server runs over stdio, uses only built-in Node.js features, and offers two tools: <code>echo</code> and <code>add</code>.</p>
+
+<h2>Project structure</h2>
+<pre><code>mcp-starter/
+├── index.js          # The MCP server
+├── package.json      # Project metadata and test script
+├── test/
+│   └── index.test.js # Automated tests (node --test)
+└── README.md         # Short file-specific notes
+</code></pre>
+
+<h2>Running the server</h2>
+<pre><code>cd mcp-starter
+npm start
+</code></pre>
+<p>Or directly: <code>node index.js</code>. The server starts and waits for MCP messages on stdin/stdout.</p>
+
+<h2>Running the tests</h2>
+<pre><code>npm test
+</code></pre>
+<p>All 8 tests pass offline using Node.js built-ins only.</p>
+
+<h2>Connecting to Claude Desktop</h2>
+<p>Add this to Claude Desktop's <code>claude_desktop_config.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "mcp-starter": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-starter/index.js"]
+    }
+  }
+}
+</code></pre>
+<p>Replace <code>/absolute/path/to</code> with the real path on your computer.</p>
+
+<h2>The two tools</h2>
+<ul>
+<li><strong>echo</strong> — repeats text back to the caller.</li>
+<li><strong>add</strong> — adds two numbers and returns the sum.</li>
+</ul>
+
+<h2>Adding your own tools</h2>
+<ol>
+<li>Add a new object to the <code>tools</code> array in <code>index.js</code>.</li>
+<li>Add a handler block in <code>callTool</code> for your tool's name.</li>
+<li>Add a test in <code>test/index.test.js</code>.</li>
+<li>Run <code>npm test</code> to verify everything works.</li>
+</ol>
+
+<div class="notice">
+<strong>Security:</strong> never read files outside a folder you control, never run shell commands from user input, and keep debug output on <code>process.stderr</code>, never stdout.
+</div>
+
+<div class="local-links">
+<h3>Local links</h3>
+<ul>
+<li><a href="01-welcome.html">01-welcome.md</a> — what MCP is and who this guide is for</li>
+<li><a href="02-stdio-vs-http.html">02-stdio-vs-http.md</a> — how MCP servers connect to clients</li>
+<li><a href="03-tool-schemas.html">03-tool-schemas.md</a> — describing your tools so AI clients understand them</li>
+<li><a href="04-local-testing.html">04-local-testing.md</a> — running and debugging your server locally</li>
+</ul>
+</div>
+
+<div class="credit">
+Written by Dylan Asdale for <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Plain-language AI education for beginners.
+</div>
+</article>
+</main>
+</body>
+</html>

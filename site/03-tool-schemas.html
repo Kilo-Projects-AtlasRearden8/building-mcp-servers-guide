@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Tool schemas — Building MCP Servers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">Building MCP Servers</a>
+    <nav class="site-nav">
+      <a href="01-welcome.html">1. Welcome</a>
+      <a href="02-stdio-vs-http.html">2. stdio vs HTTP</a>
+      <a href="03-tool-schemas.html">3. Tool schemas</a>
+      <a href="04-local-testing.html">4. Local testing</a>
+      <a href="05-starter-server.html">5. Starter server</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+<h1>Tool Schemas: Teaching Your MCP Server's Tools to an AI</h1>
+
+<p>A tool schema is the menu description for something your MCP server can do. It tells an AI client the tool's name, what it is for, and exactly what information it needs to run.</p>
+
+<h2>The anatomy of a tool schema</h2>
+<p>Every tool has four fields:</p>
+<ul>
+<li><strong>name</strong> — a short identifier the client uses to call the tool.</li>
+<li><strong>description</strong> — a plain-English explanation of what the tool does.</li>
+<li><strong>inputSchema</strong> — a JSON Schema object describing what information the tool needs.</li>
+</ul>
+
+<h2>Example: echo tool</h2>
+<pre><code>{
+  "name": "echo",
+  "description": "Repeats the given text back to the caller.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "The text to echo back."
+      }
+    },
+    "required": ["text"]
+  }
+}
+</code></pre>
+
+<h2>Example: add tool</h2>
+<pre><code>{
+  "name": "add",
+  "description": "Adds two numbers together and returns the sum.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "a": { "type": "number", "description": "The first number to add." },
+      "b": { "type": "number", "description": "The second number to add." }
+    },
+    "required": ["a", "b"]
+  }
+}
+</code></pre>
+
+<h2>JSON Schema types</h2>
+<ul>
+<li><strong>string</strong> — text such as a name, file path, or message.</li>
+<li><strong>number</strong> — any numeric value, including decimals.</li>
+<li><strong>integer</strong> — a whole number.</li>
+<li><strong>boolean</strong> — true or false.</li>
+<li><strong>array</strong> — a list of items.</li>
+</ul>
+
+<p>Fields not listed in <code>required</code> are optional. Your server should handle both cases gracefully.</p>
+
+<h2>Real-world examples</h2>
+<ul>
+<li><strong>read_chapter</strong> — reads a book chapter file from a local drafts folder.</li>
+<li><strong>count_words</strong> — counts the words in a piece of text.</li>
+<li><strong>format_listing_title</strong> — formats an eBay listing title from brand, item, and condition.</li>
+<li><strong>check_shift_notes</strong> — searches local shift notes for keywords (education only, not medical advice).</li>
+</ul>
+
+<h2>Schema design checklist</h2>
+<ol>
+<li>Is the name lowercase, with no spaces or special characters?</li>
+<li>Does the description say what the tool does and when to use it?</li>
+<li>Is <code>inputSchema.type</code> set to <code>"object"</code>?</li>
+<li>Does every input your code needs have a property with the right JSON type?</li>
+<li>Is every property your code reads listed in <code>required</code>?</li>
+<li>Do optional fields have sensible defaults?</li>
+<li>Does every property have a short description?</li>
+</ol>
+
+<div class="local-links">
+<h3>Local links</h3>
+<ul>
+<li><a href="01-welcome.html">01-welcome.md</a> — what MCP is and who this guide is for</li>
+<li><a href="02-stdio-vs-http.html">02-stdio-vs-http.md</a> — how MCP servers connect to clients</li>
+<li><a href="04-local-testing.html">04-local-testing.md</a> — running and debugging your server locally</li>
+<li><a href="05-starter-server.html">05-starter-server.md</a> — a complete working stdio MCP server</li>
+</ul>
+</div>
+
+<div class="credit">
+Written by Dylan Asdale for <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Plain-language AI education for beginners.
+</div>
+</article>
+</main>
+</body>
+</html>

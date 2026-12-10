@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Local testing — Building MCP Servers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="index.html">Building MCP Servers</a>
+    <nav class="site-nav">
+      <a href="01-welcome.html">1. Welcome</a>
+      <a href="02-stdio-vs-http.html">2. stdio vs HTTP</a>
+      <a href="03-tool-schemas.html">3. Tool schemas</a>
+      <a href="04-local-testing.html">4. Local testing</a>
+      <a href="05-starter-server.html">5. Starter server</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+<h1>Local Testing: Running and Debugging Your MCP Server</h1>
+
+<p>Before you connect your MCP server to Claude Desktop or any AI client, test it on your own machine. Local testing means running your server in a terminal, sending it MCP messages yourself, and watching what comes back.</p>
+
+<h2>Running the automated tests</h2>
+<p>The starter server uses Node.js' built-in test runner (<code>node --test</code>). No packages need to be installed and no network access is required:</p>
+<pre><code>cd mcp-starter
+npm test
+</code></pre>
+
+<p>Expected output: 8 tests pass, 0 fail.</p>
+
+<h2>Testing manually</h2>
+<p>Start the server in one terminal:</p>
+<pre><code>node index.js
+</code></pre>
+<p>Then send it MCP messages from another terminal or script. The conversation looks like this:</p>
+<pre><code>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{...}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-12","serverInfo":{"name":"mcp-starter"}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[...]}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"echo","arguments":{"text":"hi"}}}
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"hi"}]}}
+</code></pre>
+
+<h2>Edge cases to test on purpose</h2>
+<ul>
+<li>Missing required arguments — your server should return an error, not crash.</li>
+<li>Wrong types — call <code>echo</code> with a number instead of text.</li>
+<li>Unknown tool — call a tool that does not exist.</li>
+<li>Empty arguments — call <code>tools/call</code> with no <code>arguments</code> field.</li>
+<li>Malformed JSON — send garbage text; your server should skip it and keep running.</li>
+</ul>
+
+<h2>Common problems</h2>
+<ul>
+<li><strong>Server will not start:</strong> check for a syntax error in your JavaScript.</li>
+<li><strong>Client cannot connect:</strong> verify the path in your config is absolute and correct.</li>
+<li><strong>tools/list is empty:</strong> check your server's <code>tools/list</code> handler.</li>
+<li><strong>Debug text in responses:</strong> move debug output to <code>process.stderr</code>, never stdout.</li>
+</ul>
+
+<div class="local-links">
+<h3>Local links</h3>
+<ul>
+<li><a href="01-welcome.html">01-welcome.md</a> — what MCP is and who this guide is for</li>
+<li><a href="02-stdio-vs-http.html">02-stdio-vs-http.md</a> — how MCP servers connect to clients</li>
+<li><a href="03-tool-schemas.html">03-tool-schemas.md</a> — describing your tools so AI clients understand them</li>
+<li><a href="05-starter-server.html">05-starter-server.md</a> — a complete working stdio MCP server</li>
+</ul>
+</div>
+
+<div class="credit">
+Written by Dylan Asdale for <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Plain-language AI education for beginners.
+</div>
+</article>
+</main>
+</body>
+</html>

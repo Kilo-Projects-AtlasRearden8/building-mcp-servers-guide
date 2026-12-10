@@ -1,0 +1,248 @@
+/* Asdale Dynamics, LLC — Beginner's Guide to Building MCP Servers
+   Static site styles. Clean, readable, warm. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --text: #1a1a1a;
+  --muted: #555555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #d9d9d9;
+  --code-bg: #f1f3f5;
+  --code-border: #e1e4e8;
+  --max-width: 760px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+header.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+}
+
+header.site-header .container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-brand strong {
+  color: var(--accent);
+}
+
+nav.site-nav a {
+  margin-left: 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+}
+
+nav.site-nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: block;
+}
+
+article {
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 32px 0 12px 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 24px 0 8px 0;
+  color: var(--muted);
+}
+
+p {
+  margin: 0 0 16px 0;
+}
+
+ul, ol {
+  margin: 8px 0 16px 0;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--surface);
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 1em;
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.credit {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.notice {
+  background: #eef4ff;
+  border: 1px solid #cfe0ff;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+
+.notice strong {
+  color: #1d4ed8;
+}
+
+.local-links {
+  margin: 32px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.local-links h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.local-links ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.local-links li {
+  margin-bottom: 8px;
+}
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 32px 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+footer .container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 24px 16px;
+  }
+  header.site-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  nav.site-nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+}
